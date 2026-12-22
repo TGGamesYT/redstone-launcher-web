@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('linuxModal').style.display = 'flex';
         });
     } else if (os === "Windows") {
-        // The Microsoft Store or the installer: both offered, the Store first.
+        // The installer first, then the Microsoft Store, then winget.
         downloadBtn.href = downloads.Windows;
         label("Download for Windows");
         downloadBtn.addEventListener('click', (e) => {

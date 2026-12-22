@@ -59,24 +59,25 @@
     <div id="windowsModal" class="modal-overlay" style="display:none;">
         <div class="modal-content glass glow-box">
             <h3>Download for Windows</h3>
-            <p class="section-desc" style="font-size: 0.9rem; margin-bottom: 1.5rem;">Get it from the Microsoft Store,
-                which keeps it up to date for you, or download the installer.</p>
-            <a href="https://apps.microsoft.com/detail/9P8P90V4FJ12?mode=direct" target="_blank" rel="noopener" class="ms-store-badge">
-                <img alt="Get it from Microsoft" src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" />
-            </a>
-            <h2>Or download the installer:</h2>
+            <p class="section-desc" style="font-size: 0.9rem; margin-bottom: 1.5rem;">The installer, which updates itself
+                from inside the launcher.</p>
             <div class="btn-group">
                 <a href="https://github.com/TGGamesYT/redstone-launcher/releases/latest/download/Redstone-Launcher.exe"
                     class="btn btn-primary ios-spring">
                     <span>Download .exe</span>
                 </a>
             </div>
+            <h2>Or from the Microsoft Store:</h2>
+            <p class="section-desc" style="font-size: 0.85rem; margin-bottom: 1rem;">The Store keeps that copy up to date.</p>
+            <a href="https://apps.microsoft.com/detail/9P8P90V4FJ12?mode=direct" target="_blank" rel="noopener" class="ms-store-badge">
+                <img alt="Get it from Microsoft" src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" />
+            </a>
             <h2>Or with winget:</h2>
             <div class="cli">
-                <p>winget install --id 9P8P90V4FJ12 --source msstore</p>
+                <p>winget install 9P8P90V4FJ12</p>
             </div>
             <br />
-            <button onclick="copyText('winget install --id 9P8P90V4FJ12 --source msstore')" class="cli">Copy</button>
+            <button onclick="copyText('winget install 9P8P90V4FJ12')" class="cli">Copy</button>
             <br />
             <br>
             <button onclick="closeWindowsModal()" class="support-link"
