@@ -1337,3 +1337,10 @@ footer {
 .news-modal-media:hover video {
     transform: scale(1.8);
 }
+
+/* The Microsoft Store badge: Microsoft's own artwork, kept as it is. */
+.ms-store-badge { display: inline-block; line-height: 0; transition: transform 0.15s ease, opacity 0.15s ease; }
+.ms-store-badge:hover { transform: translateY(-2px); }
+.ms-store-badge img { display: block; height: auto; }
+.hero-store { margin-top: 1.25rem; }
+.hero-store img { height: 48px; width: auto; }

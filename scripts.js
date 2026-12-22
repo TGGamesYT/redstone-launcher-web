@@ -1,5 +1,5 @@
-function copyText() {
-    navigator.clipboard.writeText("sudo snap install redstone-launcher");
+function copyText(text) {
+    navigator.clipboard.writeText(text || "sudo snap install redstone-launcher");
 }
 
 // Snapshot original English text from the DOM before any translations run
@@ -204,6 +204,10 @@ function closeLinuxModal() {
     document.getElementById('linuxModal').style.display = 'none';
 }
 
+function closeWindowsModal() {
+    document.getElementById('windowsModal').style.display = 'none';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const os = detectOS();
     const downloadBtn = document.getElementById('downloadBtn');
@@ -213,18 +217,33 @@ document.addEventListener('DOMContentLoaded', () => {
         macOS: "https://github.com/TGGamesYT/redstone-launcher/releases/latest/download/Redstone-Launcher.dmg"
     };
 
-    if (os === "Linux") {
+    // The label names the OS. The page's translation pass (applyLanguage)
+    // put "Download for your OS" back over it on load, so the label is taken
+    // out of that pass once it is set.
+    const label = (text) => {
         const span = downloadBtn.querySelector('span') || downloadBtn;
-        span.textContent = "Download for Linux";
+        span.textContent = text;
+        span.removeAttribute('data-i18n');
+    };
+
+    if (os === "Linux") {
+        label("Download for Linux");
 
         downloadBtn.addEventListener('click', (e) => {
             e.preventDefault();
             document.getElementById('linuxModal').style.display = 'flex';
         });
+    } else if (os === "Windows") {
+        // The Microsoft Store or the installer: both offered, the Store first.
+        downloadBtn.href = downloads.Windows;
+        label("Download for Windows");
+        downloadBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('windowsModal').style.display = 'flex';
+        });
     } else if (os && downloads[os]) {
         downloadBtn.href = downloads[os];
-        const span = downloadBtn.querySelector('span') || downloadBtn;
-        span.textContent = `Download for ${os}`;
+        label(`Download for ${os}`);
     }
 });
 
