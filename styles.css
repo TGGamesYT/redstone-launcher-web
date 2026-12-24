@@ -924,6 +924,40 @@ section {
     overflow: hidden;
 }
 
+.modal-content.news-modal-content {
+    position: relative;
+    padding-top: 3.5rem;
+}
+
+.news-modal-close {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--foreground);
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.news-modal-close:hover {
+    background: var(--accent);
+    border-color: var(--primary);
+}
+
+.news-modal-close:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
 .news-modal-meta {
     font-size: 0.8rem;
     color: var(--primary);

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="author" content="Redstone Launcher Team">
+<meta name="description" content="Your Redstone Launcher download is on its way. Follow the install steps and start playing.">
+<meta name="theme-color" content="#d60505">
+<meta property="og:title" content="Thanks for downloading Redstone Launcher">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://redstone-launcher.com/img/redstonebanner.png">
+<title>Thanks for downloading · Redstone Launcher</title>
+<link rel="icon" href="/img/redstone_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.ascii-magic.com" crossorigin>
+<link rel="modulepreload" href="https://www.ascii-magic.com/ascii/ascii.js" crossorigin>
+<link rel="modulepreload" href="https://www.ascii-magic.com/ascii/pieces/robot-wave-blink.js" crossorigin>
+<link rel="modulepreload" href="https://www.ascii-magic.com/ascii/lib/kit.js" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" async src="https://www.ascii-magic.com/ascii/ascii.js"></script>
+<script>
+try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+</script>
+<style>
+.ty-logo { display: block; width: 88px; height: 88px; border-radius: 20px; margin: 0 auto 1.25rem; box-shadow: 0 16px 50px -12px var(--primary-glow); }
+.hero-content { width: min(100%, 900px); }
+.hero-content .badge { display: flex; width: fit-content; margin: 0 auto 1.5rem; }
+.hero-content h1.ty-title { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+.badge .ty-badge-icon { width: 16px; height: 16px; stroke: #4ade80; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; animation: ty-draw 0.6s 0.9s var(--ease, ease) forwards; }
+.ty-card { max-width: 560px; margin: 0 auto; padding: 1.4rem; border-radius: 1.1rem; text-align: left; opacity: 0; animation: fade-up 0.6s 0.5s forwards; }
+.ty-greeting { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin-bottom: 1.1rem; }
+.ty-robot-stage { display: grid; place-items: center; width: 100%; min-height: 11rem; }
+.ty-robot-fallback { grid-area: 1 / 1; margin: 0; color: var(--primary); font: 600 clamp(0.7rem, 2.2vw, 0.9rem)/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: center; white-space: pre; text-shadow: 0 0 12px var(--primary-glow); animation: ty-fallback-wave 1.2s steps(1, end) infinite; }
+.ty-robot-fallback:last-of-type { animation-delay: -0.6s; }
+.ty-greeting ascii-art { grid-area: 1 / 1; display: none; width: fit-content; max-width: 100%; margin-inline: auto; }
+.ty-robot-stage.is-loaded .ty-robot-fallback { display: none; }
+.ty-robot-stage.is-loaded ascii-art { display: block; }
+.ty-thank-you-art { max-width: 100%; margin: 0; color: var(--foreground); font: 700 clamp(1.4px, 0.4vw, 4.4px)/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: center; white-space: pre; }
+.ty-meta { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1rem; padding: 0.85rem 1rem; margin-bottom: 1.1rem; border: 1px solid var(--glass-border); border-radius: 0.65rem; background: var(--card); font-size: 0.9rem; }
+.ty-meta dt { color: var(--muted); }
+.ty-meta dd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; overflow-wrap: anywhere; }
+.ty-card .btn-group { margin-bottom: 0; justify-content: flex-start; opacity: 1; animation: none; }
+.ty-hint { margin-top: 0.85rem; font-size: 0.85rem; color: var(--muted); }
+.ty-tabs { display: flex; justify-content: center; gap: 0.4rem; margin: 0 auto 2rem; position: relative; z-index: 10; }
+.ty-tabs button { padding: 0.55rem 1.2rem; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--muted); background: transparent; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; transition: color 0.2s, background 0.2s, border-color 0.2s; }
+.ty-tabs button:hover { color: var(--foreground); }
+.ty-tabs button[aria-selected="true"] { color: #fff; background: var(--primary); border-color: var(--primary); }
+.ty-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 1120px; margin: 0 auto; position: relative; z-index: 10; counter-reset: ty-step; }
+.ty-step { position: relative; padding: 1.4rem; border-radius: 0.9rem; counter-increment: ty-step; min-width: 0; }
+.ty-step::after { content: counter(ty-step); position: absolute; top: 1.1rem; right: 1.3rem; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.ty-step-icon { width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 1rem; border-radius: 0.7rem; background: var(--accent); }
+.ty-step-icon svg { width: 22px; height: 22px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ty-step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; }
+.ty-step p { font-size: 0.92rem; color: var(--muted); }
+.ty-step code { display: block; margin-top: 0.8rem; padding: 0.65rem 0.8rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; white-space: pre; overflow-x: auto; background: hsla(0, 72%, 51%, 0.06); border: 1px solid var(--border); border-left: 2px solid var(--primary); border-radius: 0.5rem; }
+.ty-trouble { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin: 2rem auto 0; font-size: 0.92rem; color: var(--muted); position: relative; z-index: 10; }
+.ty-trouble a, .ty-community a.ty-link { color: var(--foreground); text-decoration: none; border-bottom: 1px solid hsla(0, 72%, 51%, 0.5); }
+.ty-trouble a:hover { border-bottom-color: var(--primary); }
+.features-grid.ty-features { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ty-features .feature-card { grid-column: span 2; transition: transform 0.4s var(--ease, ease), border-color 0.3s, box-shadow 0.4s var(--ease, ease); border: 1px solid var(--glass-border); }
+.ty-features .feature-card:nth-child(4), .ty-features .feature-card:nth-child(5) { grid-column: span 3; }
+.ty-features .feature-card:hover { transform: translateY(-4px); border-color: hsla(0, 72%, 51%, 0.35); box-shadow: 0 18px 50px -20px var(--primary-glow); }
+.ty-feature-text { padding: 0 0.35rem 0.5rem; }
+.ty-feature-text h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; }
+.ty-feature-text p { font-size: 0.9rem; color: var(--muted); }
+.ty-community { max-width: 900px; margin: 0 auto; padding: 2.5rem 2rem; border-radius: 1.2rem; text-align: center; position: relative; z-index: 10; }
+.ty-community h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; margin-bottom: 0.8rem; }
+.ty-community > p { color: var(--muted); max-width: 52ch; margin: 0 auto 1.4rem; }
+.ty-perks { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.6rem; margin-bottom: 1.8rem; font-size: 0.92rem; color: var(--foreground); }
+.ty-perks li { display: flex; align-items: center; gap: 0.5rem; }
+.ty-perks svg { width: 16px; height: 16px; stroke: var(--primary); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+footer.ty-footer { display: block; border-top: 1px solid var(--border); padding: 3rem 1.5rem 2rem; color: var(--muted); font-size: 0.9rem; }
+.ty-footer-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2rem 4rem; justify-content: space-between; }
+.ty-footer-brand { max-width: 300px; }
+.ty-footer-brand .nav-brand { margin-bottom: 0.8rem; }
+.ty-footer-cols { display: flex; flex-wrap: wrap; gap: 2rem 4rem; }
+.ty-footer h4 { color: var(--foreground); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.7rem; }
+.ty-footer ul { list-style: none; display: grid; gap: 0.45rem; }
+.ty-footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.ty-footer a:hover { color: var(--primary); }
+.ty-footer-bottom { max-width: 1120px; margin: 2rem auto 0; padding-top: 1.4rem; border-top: 1px solid var(--border); font-size: 0.82rem; }
+@keyframes ty-draw { to { stroke-dashoffset: 0; } }
+@keyframes ty-fallback-wave { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@media (max-width: 900px) {
+  .ty-steps { grid-template-columns: 1fr; }
+  .features-grid.ty-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ty-features .feature-card, .ty-features .feature-card:nth-child(4) { grid-column: span 1; }
+  .ty-features .feature-card:nth-child(5) { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .features-grid.ty-features { grid-template-columns: 1fr; }
+  .ty-features .feature-card:nth-child(5) { grid-column: span 1; }
+  .ty-card .btn { width: 100%; justify-content: center; }
+  .ty-tabs { flex-wrap: wrap; }
+  .ty-community { padding: 2rem 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .badge, .hero-content h1, .hero-desc, .ty-card { opacity: 1; animation: none; }
+  .badge .ty-badge-icon { stroke-dashoffset: 0; animation: none; }
+  .ty-robot-fallback { animation: none; }
+  .ty-robot-fallback:last-of-type { display: none; }
+  .ty-features .feature-card, .ty-features .feature-card:hover { transition: none; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="ty-page">
+<nav class="glass">
+  <a class="nav-brand" href="/">
+    <img src="img/redstone_logo.png" alt="Redstone Launcher Logo">
+  </a>
+  <div class="nav-center"></div>
+  <div class="nav-actions">
+    <button id="themeToggle" class="theme-toggle glass" type="button" aria-label="Toggle theme">
+      <svg class="sun-icon" viewBox="0 0 24 24" style="display:none" aria-hidden="true">
+        <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path stroke="currentColor" stroke-width="2" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+      <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke="currentColor" stroke-width="2" fill="none" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+    <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-nav glass" id="mobileNav"></div>
+
+<main>
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-content">
+      <img class="ty-logo" src="/img/redstone_logo.png" alt="Redstone Launcher logo" width="88" height="88">
+      <div class="badge glass" role="status">
+        <svg class="ty-badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        <span id="badgeText">Download started</span>
+      </div>
+      <h1 class="ty-title">Thanks for downloading Redstone Launcher!</h1>
+      <p class="hero-desc">Your next Minecraft adventure starts here.</p>
+
+      <div class="ty-card glass">
+        <div class="ty-greeting">
+          <div class="ty-robot-stage" role="img" aria-label="A robot waves and blinks">
+            <pre class="ty-robot-fallback" aria-hidden="true">       \o
+        |\
+     .--|--.
+    | o   o |
+    |   _   |
+     '--|--'
+       /|\
+      / | \
+       / \
+    THANK YOU!</pre>
+            <pre class="ty-robot-fallback" aria-hidden="true">      o/
+      /|
+     .--|--.
+    | o   o |
+    |   _   |
+     '--|--'
+       /|\
+      / | \
+       / \
+    THANK YOU!</pre>
+            <ascii-art piece="robot-wave-blink" look="dots" size="6" aria-hidden="true"></ascii-art>
+          </div>
+          <pre class="ty-thank-you-art" role="img" aria-label="Thank you for downloading Redstone Launcher">  _____ _                 _                              __                   _                     _                 _ _             _ 
+ |_   _| |__   __ _ _ __ | | __    _   _  ___  _   _    / _| ___  _ __     __| | _____      ___ __ | | ___   __ _  __| (_)_ __   __ _| |
+   | | | '_ \ / _` | '_ \| |/ /   | | | |/ _ \| | | |  | |_ / _ \| '__|   / _` |/ _ \ \ /\ / / '_ \| |/ _ \ / _` |/ _` | | '_ \ / _` | |
+   | | | | | | (_| | | | |   <    | |_| | (_) | |_| |  |  _| (_) | |     | (_| | (_) \ V  V /| | | | | (_) | (_| | (_| | | | | | (_| |_|
+   |_| |_| |_|\__,_|_| |_|_|\_\    \__, |\___/ \__,_|  |_|  \___/|_|      \__,_|\___/ \_/\_/ |_| |_|_|\___/ \__,_|\__,_|_|_| |_|\__, (_)
+                                   |___/                                                                                        |___/   </pre>
+        </div>
+        <dl class="ty-meta">
+          <dt>File</dt><dd id="fileName">Detecting…</dd>
+          <dt>System</dt><dd id="osName">Detecting…</dd>
+        </dl>
+        <div class="btn-group">
+          <a class="btn btn-primary" id="manualDownload" href="https://github.com/TGGamesYT/redstone-launcher/releases/latest" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+            Download again
+          </a>
+          <a class="btn btn-glass glass" href="#install">Install guide</a>
+        </div>
+        <p class="ty-hint">Nothing happened? Use the download button.</p>
+      </div>
+    </div>
+  </header>
+
+  <section id="install" aria-labelledby="installTitle">
+    <div class="section-bg"></div>
+    <div class="section-header">
+      <h2 class="section-title" id="installTitle">Install in three steps</h2>
+      <p class="section-desc">Steps for your system are shown below. Not the right one? Pick another tab.</p>
+    </div>
+    <div class="ty-tabs" role="tablist" aria-label="Operating system">
+      <button type="button" role="tab" id="tab-windows" aria-selected="false" aria-controls="steps" data-os="windows">Windows</button>
+      <button type="button" role="tab" id="tab-macos" aria-selected="false" aria-controls="steps" data-os="macos">macOS</button>
+      <button type="button" role="tab" id="tab-linux" aria-selected="false" aria-controls="steps" data-os="linux">Linux</button>
+    </div>
+    <ol class="ty-steps" id="steps" role="tabpanel"></ol>
+    <div class="ty-trouble" id="trouble"></div>
+  </section>
+
+  <section id="explore" aria-labelledby="exploreTitle">
+    <div class="section-bg"></div>
+    <div class="section-header">
+      <h2 class="section-title" id="exploreTitle">Explore Redstone Launcher</h2>
+      <p class="section-desc">Everything you need to find, install and run Minecraft your way.</p>
+    </div>
+    <div class="features-grid ty-features">
+      <article class="feature-card glass">
+        <div class="feature-preview"><img class="feature-screenshot" src="/img/rslc_modrinth.png" alt="The mod browser in Redstone Launcher" loading="lazy"></div>
+        <div class="ty-feature-text">
+          <h3>Modrinth integration</h3>
+          <p>Search Modrinth, check loader compatibility and install mods without leaving the launcher.</p>
+        </div>
+      </article>
+      <article class="feature-card glass">
+        <div class="feature-preview"><img class="feature-screenshot" src="/img/rslc_main.png" alt="The main view of Redstone Launcher" loading="lazy"></div>
+        <div class="ty-feature-text">
+          <h3>Modpack management</h3>
+          <p>Import profiles from other launchers or install a modpack into an instance or server.</p>
+        </div>
+      </article>
+      <article class="feature-card glass">
+        <div class="feature-preview"><img class="feature-screenshot" src="/img/rslc_themes_3.png" alt="Custom themes in Redstone Launcher" loading="lazy"></div>
+        <div class="ty-feature-text">
+          <h3>Custom themes</h3>
+          <p>Swap backgrounds, tune colors and tweak the custom CSS. Save your style and share it.</p>
+        </div>
+      </article>
+      <article class="feature-card glass">
+        <div class="feature-preview"><img class="feature-screenshot" src="/img/rslc_instance.png" alt="Instance details showing version and loader" loading="lazy"></div>
+        <div class="ty-feature-text">
+          <h3>Minecraft version management</h3>
+          <p>Keep the version, loader, mods and settings separate for every instance.</p>
+        </div>
+      </article>
+      <article class="feature-card glass">
+        <div class="feature-preview"><img class="feature-screenshot" src="/img/rslc_settings.png" alt="Launcher settings" loading="lazy"></div>
+        <div class="ty-feature-text">
+          <h3>Launcher customization</h3>
+          <p>Change app icons, sync settings between instances and devices, and make the launcher yours.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="community" aria-labelledby="communityTitle">
+    <div class="section-bg"></div>
+    <div class="ty-community glass">
+      <h2 id="communityTitle">Join our community</h2>
+      <p>Get help from other players, hear about new releases first and see what's coming next.</p>
+      <ul class="ty-perks">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Community support</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Update notes</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Announcements</li>
+      </ul>
+      <div class="btn-group" style="margin-bottom:0;opacity:1;animation:none">
+        <a class="btn btn-primary" href="https://discord.gg/S9H2Z6SuEA" rel="noopener">Join the Discord server</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ty-footer">
+  <div class="ty-footer-inner">
+    <div class="ty-footer-brand">
+      <a class="nav-brand" href="/">
+        <img src="/img/redstone_logo.png" alt="" width="40" height="40">
+        <span>Redstone Launcher</span>
+      </a>
+      <p>The modern launcher for Minecraft. Built by the community, for the community.</p>
+    </div>
+    <div class="ty-footer-cols">
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="/">Website</a></li>
+          <li><a href="https://github.com/TGGamesYT/redstone-launcher" rel="noopener">GitHub</a></li>
+          <li><a href="/archive/">Archive</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="/support/">Documentation</a></li>
+          <li><a href="https://discord.gg/S9H2Z6SuEA" rel="noopener">Discord</a></li>
+          <li><a href="https://github.com/TGGamesYT/redstone-launcher/issues" rel="noopener">Report a bug</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="ty-footer-bottom">© <span id="year">2026</span> Redstone Launcher. All rights reserved. Created by <a href="https://muaves.com" rel="noopener">Muavees</a> and <a href="https://tggamesyt.dev" rel="noopener">TGdoesCode</a>. Not affiliated with Mojang Studios or Microsoft.</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var CFG = {
+    releases: "https://github.com/TGGamesYT/redstone-launcher/releases/latest",
+    latest: "https://github.com/TGGamesYT/redstone-launcher/releases/latest/download/",
+    issues: "https://github.com/TGGamesYT/redstone-launcher/issues",
+    linuxGuide: "https://github.com/TGGamesYT/redstone-launcher#redstone-launcher---linux-installation-guide-deb",
+    discord: "https://discord.gg/S9H2Z6SuEA",
+    support: "/support/"
+  };
+
+  var OS = {
+    windows: { label: "Windows", file: "Redstone Launcher installer (.exe)", url: CFG.releases },
+    macos: { label: "macOS", file: "Redstone Launcher disk image (.dmg)", url: CFG.releases },
+    linux: { label: "Linux", file: "Redstone-Launcher.deb", url: CFG.latest + "Redstone-Launcher.deb" }
+  };
+
+  var STEPS = {
+    windows: [
+      { icon: "M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z", title: "Open the installer", text: "Open your Downloads folder and double-click the Redstone Launcher setup file." },
+      { icon: "M4 5h16v11H4zM8 20h8M12 16v4", title: "Run the setup", text: "If Windows SmartScreen appears, choose More info, then Run anyway. Follow the prompts to finish." },
+      { icon: "M8 5v14l11-7z", title: "Launch and sign in", text: "Start Redstone Launcher from the Start menu and sign in with your Microsoft account." }
+    ],
+    macos: [
+      { icon: "M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z", title: "Open the disk image", text: "Open your Downloads folder and double-click the Redstone Launcher .dmg file." },
+      { icon: "M4 5h16v11H4zM8 20h8M12 16v4", title: "Drag to Applications", text: "Drag Redstone Launcher into the Applications folder. If macOS blocks it, right-click the app and choose Open." },
+      { icon: "M8 5v14l11-7z", title: "Launch and sign in", text: "Open Redstone Launcher from Applications and sign in with your Microsoft account." }
+    ],
+    linux: [
+      { icon: "M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z", title: "Open a terminal", text: "Go to the folder with your download and open a terminal there.", code: "cd ~/Downloads" },
+      { icon: "M4 5h16v11H4zM8 20h8M12 16v4", title: "Install the package", text: "On Debian, Ubuntu and similar systems, install the .deb. For the AppImage, run chmod +x on it instead.", code: "sudo dpkg -i Redstone-Launcher.deb\nsudo apt install -f" },
+      { icon: "M8 5v14l11-7z", title: "Launch and sign in", text: "Start Redstone Launcher from your app menu or the terminal, then sign in.", code: "redstone-launcher" }
+    ]
+  };
+
+  var TROUBLE = {
+    windows: [["Report an install problem", CFG.issues], ["Get help on Discord", CFG.discord], ["Browse the docs", CFG.support]],
+    macos: [["Report an install problem", CFG.issues], ["Get help on Discord", CFG.discord], ["Browse the docs", CFG.support]],
+    linux: [["Fix libvips and sandbox errors", CFG.linuxGuide], ["Report an install problem", CFG.issues], ["Get help on Discord", CFG.discord]]
+  };
+
+  var root = document.documentElement;
+  var themeToggle = document.getElementById("themeToggle");
+  var sunIcon = themeToggle.querySelector(".sun-icon");
+  var moonIcon = themeToggle.querySelector(".moon-icon");
+  function updateThemeIcons() {
+    var light = root.classList.contains("light");
+    sunIcon.style.display = light ? "none" : "block";
+    moonIcon.style.display = light ? "block" : "none";
+  }
+  updateThemeIcons();
+  themeToggle.addEventListener("click", function () {
+    root.classList.toggle("light");
+    updateThemeIcons();
+    try { localStorage.setItem("theme", root.classList.contains("light") ? "light" : "dark"); } catch (e) {}
+  });
+
+  var robotArt = document.querySelector(".ty-greeting ascii-art");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function updateRobotMotion() {
+    if (reducedMotion.matches) robotArt.setAttribute("still", "");
+    else robotArt.removeAttribute("still");
+  }
+  updateRobotMotion();
+  reducedMotion.addEventListener("change", updateRobotMotion);
+
+  var robotStage = document.querySelector(".ty-robot-stage");
+  function revealLoadedRobot() {
+    if (!robotArt.shadowRoot || !robotArt.shadowRoot.querySelector("canvas")) return false;
+    robotStage.classList.add("is-loaded");
+    robotObserver.disconnect();
+    return true;
+  }
+  var robotObserver = new MutationObserver(revealLoadedRobot);
+  function watchRobotCanvas() {
+    if (revealLoadedRobot()) return;
+    if (robotArt.shadowRoot) robotObserver.observe(robotArt.shadowRoot, { childList: true, subtree: true });
+  }
+  if (customElements.get("ascii-art")) watchRobotCanvas();
+  else customElements.whenDefined("ascii-art").then(watchRobotCanvas);
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var params = new URLSearchParams(location.search);
+
+  function detectOS() {
+    var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "").toLowerCase();
+    var ua = (navigator.userAgent || "").toLowerCase();
+    if (/android|iphone|ipad|ipod/.test(ua)) return null;
+    if (/win/.test(plat) || /windows/.test(ua)) return "windows";
+    if (/mac/.test(plat) || /mac os x/.test(ua)) return "macos";
+    if (/linux|x11|cros/.test(plat + " " + ua)) return "linux";
+    return null;
+  }
+
+  function safeUrl(v) {
+    try {
+      var u = new URL(v, location.href);
+      return u.protocol === "https:" || u.protocol === "http:" ? u.href : null;
+    } catch (e) { return null; }
+  }
+
+  var asked = (params.get("os") || "").toLowerCase();
+  var detected = OS[asked] ? asked : detectOS();
+  var current = detected || "windows";
+
+  var fileParam = (params.get("file") || "").replace(/[^\w.\- ()]/g, "").slice(0, 120);
+  var direct = safeUrl(params.get("url") || "");
+  var fileName = fileParam || OS[current].file;
+  var href = direct || OS[current].url;
+
+  document.getElementById("fileName").textContent = fileName;
+  document.getElementById("osName").textContent = detected ? OS[detected].label : "Not detected. Pick yours below.";
+
+  var manual = document.getElementById("manualDownload");
+  manual.href = href;
+  if (direct) manual.setAttribute("download", fileName);
+
+  if (params.get("auto") === "1" && href) {
+    var a = document.createElement("a");
+    a.href = href;
+    a.rel = "noopener";
+    if (direct) a.setAttribute("download", fileName);
+    a.style.display = "none";
+    document.body.appendChild(a);
+    setTimeout(function () { a.click(); a.remove(); }, 600);
+  }
+
+  var stepsEl = document.getElementById("steps");
+  var troubleEl = document.getElementById("trouble");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".ty-tabs [role=tab]"));
+  var NS = "http://www.w3.org/2000/svg";
+
+  function node(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function render(os) {
+    stepsEl.setAttribute("aria-labelledby", "tab-" + os);
+    stepsEl.textContent = "";
+    STEPS[os].forEach(function (s) {
+      var li = node("li", "ty-step glass");
+      var ic = node("div", "ty-step-icon");
+      ic.setAttribute("aria-hidden", "true");
+      var svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      var p = document.createElementNS(NS, "path");
+      p.setAttribute("d", s.icon);
+      svg.appendChild(p);
+      ic.appendChild(svg);
+      li.appendChild(ic);
+      li.appendChild(node("h3", "", s.title));
+      li.appendChild(node("p", "", s.text));
+      if (s.code) li.appendChild(node("code", "", s.code));
+      stepsEl.appendChild(li);
+    });
+    troubleEl.textContent = "";
+    troubleEl.appendChild(node("span", "", "Having trouble?"));
+    TROUBLE[os].forEach(function (t) {
+      var a = node("a", "", t[0]);
+      a.href = t[1];
+      if (/^https?:/.test(t[1])) a.rel = "noopener";
+      troubleEl.appendChild(a);
+    });
+  }
+
+  function select(os, focus) {
+    tabs.forEach(function (t) {
+      var on = t.dataset.os === os;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    render(os);
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { select(t.dataset.os); });
+    t.addEventListener("keydown", function (e) {
+      var n = null;
+      if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+      if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === "Home") n = 0;
+      if (e.key === "End") n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); select(tabs[n].dataset.os, true); }
+    });
+  });
+
+  select(current);
+})();
+</script>
+<script src="/site-menu.js" defer></script>
+</body>
+</html>

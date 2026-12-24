@@ -29,11 +29,11 @@
                 for your distribution.</p>
             <div class="btn-group">
                 <a href="https://github.com/TGGamesYT/redstone-launcher/releases/latest/download/Redstone-Launcher.AppImage"
-                    class="btn btn-primary ios-spring">
+                    class="btn btn-primary ios-spring" data-download-os="linux">
                     <span>Download .AppImage</span>
                 </a>
                 <a href="https://github.com/TGGamesYT/redstone-launcher/releases/latest/download/Redstone-Launcher.deb"
-                    class="btn btn-primary glass ios-spring">
+                    class="btn btn-primary glass ios-spring" data-download-os="linux">
                     <span>Download .deb</span>
                 </a>
             </div>
@@ -63,7 +63,7 @@
                 from inside the launcher.</p>
             <div class="btn-group">
                 <a href="https://github.com/TGGamesYT/redstone-launcher/releases/latest/download/Redstone-Launcher.exe"
-                    class="btn btn-primary ios-spring">
+                    class="btn btn-primary ios-spring" data-download-os="windows">
                     <span>Download .exe</span>
                 </a>
             </div>
@@ -87,16 +87,13 @@
         </div>
     </div>
     <div id="newsModal" class="modal-overlay" style="display:none;">
-        <div class="modal-content glass" style="max-width:600px;text-align:left;">
+        <div class="modal-content glass news-modal-content" style="max-width:600px;text-align:left;" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+            <button type="button" class="news-modal-close" aria-label="Dismiss news" title="Dismiss news" onclick="dismissNewsModal()">×</button>
             <div class="news-modal-image" id="newsModalImage" style="display:none;"></div>
             <span class="news-modal-meta" id="newsModalMeta"></span>
             <h3 id="newsModalTitle" style="margin-bottom:1rem;"></h3>
             <p class="section-desc" id="newsModalContent" style="text-align:left;margin:0 0 1rem;max-width:none;"></p>
             <p class="news-modal-hint" id="newsModalHint" style="display:none;"></p>
-            <button onclick="closeNewsModal()" class="support-link"
-                style="background:none;border:none;cursor:pointer;margin-top:1rem;font-size:0.8rem;opacity:0.6;">
-                Close
-            </button>
         </div>
     </div>
     <nav class="glass">

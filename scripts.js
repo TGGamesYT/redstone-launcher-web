@@ -208,6 +208,21 @@ function closeWindowsModal() {
     document.getElementById('windowsModal').style.display = 'none';
 }
 
+document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('a[data-download-os]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    const file = link.dataset.downloadFile || new URL(link.href, location.href).pathname.split('/').pop();
+    const params = new URLSearchParams({
+        os: link.dataset.downloadOs,
+        file,
+        url: link.href,
+        auto: '1'
+    });
+    location.assign(`/download-thanks.html?${params.toString()}`);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     const os = detectOS();
     const downloadBtn = document.getElementById('downloadBtn');
@@ -243,6 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     } else if (os && downloads[os]) {
         downloadBtn.href = downloads[os];
+        downloadBtn.dataset.downloadOs = os.toLowerCase();
         label(`Download for ${os}`);
     }
 });
@@ -323,8 +339,10 @@ window.addEventListener('DOMContentLoaded', revealOnScroll);
 })();
 const NEWS_API_BASE = "https://redstoneapi.vercel.app";
 const NEWS_PREVIEW_COUNT = 3;
+const NEWS_DISMISSED_STORAGE_KEY = 'redstoneLauncherDismissedNewsId';
 let newsItemsCache = [];
 let newsSectionsCache = [];
+let activeNewsPopupId = null;
 
 function extractMediaUrlFromText(text) {
     if (!text || typeof text !== 'string') return '';
@@ -406,7 +424,9 @@ async function loadNewsSection() {
             fetch(`${NEWS_API_BASE}/api/news`).then(r => r.json())
         ]);
         newsSectionsCache = sectionsRes.sections || [];
-        newsItemsCache = itemsRes.items || [];
+        newsItemsCache = (itemsRes.items || []).slice().sort((a, b) =>
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
 
         if (newsItemsCache.length === 0) {
             grid.innerHTML = '<p class="section-desc" style="grid-column:1/-1;text-align:center;">No news yet, check back soon.</p>';
@@ -416,6 +436,7 @@ async function loadNewsSection() {
         }
 
         renderNewsCards();
+        showLatestNewsPopup();
     } catch (e) {
         grid.innerHTML = '<p class="section-desc" style="grid-column:1/-1;text-align:center;">Failed to load news.</p>';
         const actionWrap = document.getElementById('newsActions');
@@ -432,9 +453,28 @@ function escapeHtml(text) {
     return text.replace(/[&<>"']/g, m => map[m]);
 }
 
-function openNewsModal(index) {
+function newsItemKey(item) {
+    return String(item.id || item.createdAt);
+}
+
+function showLatestNewsPopup() {
+    const latest = newsItemsCache[0];
+    if (!latest) return;
+
+    let dismissedId = null;
+    try {
+        dismissedId = localStorage.getItem(NEWS_DISMISSED_STORAGE_KEY);
+    } catch (error) {
+        console.error('Could not read the dismissed-news setting.', error);
+    }
+
+    if (dismissedId !== newsItemKey(latest)) openNewsModal(0, true);
+}
+
+function openNewsModal(index, isLatestPopup = false) {
     const item = newsItemsCache[index];
     if (!item) return;
+    activeNewsPopupId = isLatestPopup ? newsItemKey(item) : null;
     document.getElementById('newsModalMeta').textContent = `${newsSectionName(item.sectionId)} · ${new Date(item.createdAt).toLocaleDateString()}`;
     const imageEl = document.getElementById('newsModalImage');
     const mediaUrl = getNewsMediaUrl(item);
@@ -459,6 +499,18 @@ function openNewsModal(index) {
 
 function closeNewsModal() {
     document.getElementById('newsModal').style.display = 'none';
+    activeNewsPopupId = null;
+}
+
+function dismissNewsModal() {
+    if (activeNewsPopupId) {
+        try {
+            localStorage.setItem(NEWS_DISMISSED_STORAGE_KEY, activeNewsPopupId);
+        } catch (error) {
+            console.error('Could not save the dismissed-news setting.', error);
+        }
+    }
+    closeNewsModal();
 }
 const newsModalImageEl = document.getElementById('newsModalImage');
 newsModalImageEl.addEventListener('mousemove', (e) => {
