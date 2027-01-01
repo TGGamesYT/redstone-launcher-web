@@ -181,6 +181,7 @@ footer.ty-footer { display: block; border-top: 1px solid var(--border); padding:
       <button type="button" role="tab" id="tab-windows" aria-selected="false" aria-controls="steps" data-os="windows">Windows</button>
       <button type="button" role="tab" id="tab-macos" aria-selected="false" aria-controls="steps" data-os="macos">macOS</button>
       <button type="button" role="tab" id="tab-linux" aria-selected="false" aria-controls="steps" data-os="linux">Linux</button>
+      <button type="button" role="tab" id="tab-android" aria-selected="false" aria-controls="steps" data-os="android">Android</button>
     </div>
     <ol class="ty-steps" id="steps" role="tabpanel"></ol>
     <div class="ty-trouble" id="trouble"></div>
@@ -295,7 +296,8 @@ footer.ty-footer { display: block; border-top: 1px solid var(--border); padding:
   var OS = {
     windows: { label: "Windows", file: "Redstone Launcher installer (.exe)", url: CFG.releases },
     macos: { label: "macOS", file: "Redstone Launcher disk image (.dmg)", url: CFG.releases },
-    linux: { label: "Linux", file: "Redstone-Launcher.deb", url: CFG.latest + "Redstone-Launcher.deb" }
+    linux: { label: "Linux", file: "Redstone-Launcher.deb", url: CFG.latest + "Redstone-Launcher.deb" },
+    android: { label: "Android", file: "Redstone-Launcher.apk", url: "https://github.com/TGGamesYT/redstone-launcher/releases" }
   };
 
   var STEPS = {
@@ -309,6 +311,11 @@ footer.ty-footer { display: block; border-top: 1px solid var(--border); padding:
       { icon: "M4 5h16v11H4zM8 20h8M12 16v4", title: "Drag to Applications", text: "Drag Redstone Launcher into the Applications folder. If macOS blocks it, right-click the app and choose Open." },
       { icon: "M8 5v14l11-7z", title: "Launch and sign in", text: "Open Redstone Launcher from Applications and sign in with your Microsoft account." }
     ],
+    android: [
+      { icon: "M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z", title: "Open the APK", text: "When the download finishes, tap it in the notification or open Redstone-Launcher.apk from your Downloads." },
+      { icon: "M4 5h16v11H4zM8 20h8M12 16v4", title: "Allow the install", text: "Android asks once whether your browser may install apps: open Settings from that prompt, turn on Allow from this source, go back and tap Install. If Play Protect asks, choose Install anyway." },
+      { icon: "M8 5v14l11-7z", title: "Launch and sign in", text: "Open Redstone Launcher from your app drawer and sign in with your Microsoft account. It updates itself from then on." }
+    ],
     linux: [
       { icon: "M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z", title: "Open a terminal", text: "Go to the folder with your download and open a terminal there.", code: "cd ~/Downloads" },
       { icon: "M4 5h16v11H4zM8 20h8M12 16v4", title: "Install the package", text: "On Debian, Ubuntu and similar systems, install the .deb. For the AppImage, run chmod +x on it instead.", code: "sudo dpkg -i Redstone-Launcher.deb\nsudo apt install -f" },
@@ -319,6 +326,7 @@ footer.ty-footer { display: block; border-top: 1px solid var(--border); padding:
   var TROUBLE = {
     windows: [["Report an install problem", CFG.issues], ["Get help on Discord", CFG.discord], ["Browse the docs", CFG.support]],
     macos: [["Report an install problem", CFG.issues], ["Get help on Discord", CFG.discord], ["Browse the docs", CFG.support]],
+    android: [["Report an install problem", CFG.issues], ["Get help on Discord", CFG.discord], ["Browse the docs", CFG.support]],
     linux: [["Fix libvips and sandbox errors", CFG.linuxGuide], ["Report an install problem", CFG.issues], ["Get help on Discord", CFG.discord]]
   };
 
@@ -354,7 +362,8 @@ footer.ty-footer { display: block; border-top: 1px solid var(--border); padding:
   function detectOS() {
     var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "").toLowerCase();
     var ua = (navigator.userAgent || "").toLowerCase();
-    if (/android|iphone|ipad|ipod/.test(ua)) return null;
+    if (/android/.test(ua)) return "android";
+    if (/iphone|ipad|ipod/.test(ua)) return null;
     if (/win/.test(plat) || /windows/.test(ua)) return "windows";
     if (/mac/.test(plat) || /mac os x/.test(ua)) return "macos";
     if (/linux|x11|cros/.test(plat + " " + ua)) return "linux";

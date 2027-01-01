@@ -1378,3 +1378,21 @@ footer {
 .ms-store-badge img { display: block; height: auto; }
 .hero-store { margin-top: 1.25rem; }
 .hero-store img { height: 48px; width: auto; }
+
+/* All versions (scripts.js): stable and every beta, per platform. */
+.versions-modal { max-width: 640px; width: min(640px, 92vw); max-height: 88vh; overflow-y: auto; text-align: left; }
+.versions-modal h3 { text-align: center; }
+.versions-platforms { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin: 0 0 1.25rem; }
+.versions-platforms button { padding: 0.45rem 1rem; font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--muted, inherit); background: transparent; border: 1px solid var(--border, rgba(255,255,255,0.15)); border-radius: 999px; cursor: pointer; }
+.versions-platforms button[aria-selected="true"] { color: #fff; background: var(--primary); border-color: var(--primary); }
+.versions-list { display: flex; flex-direction: column; gap: 0.9rem; }
+.version-card { padding: 1rem 1.1rem; border-radius: 14px; }
+.version-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+.version-head h4 { margin: 0; font-size: 1.05rem; }
+.version-badge { font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(255, 170, 0, 0.18); color: #ffb84d; white-space: nowrap; }
+.version-badge.stable { background: rgba(80, 200, 120, 0.18); color: #6fdc95; }
+.version-card .section-desc { text-align: left; margin: 0 0 0.8rem; max-width: none; font-size: 0.88rem; }
+.version-card .btn-group { justify-content: flex-start; margin: 0; }
+.version-none { font-size: 0.85rem; opacity: 0.7; }
+.versions-close, .versions-link { background: none; border: none; cursor: pointer; margin-top: 1rem; font-size: 0.85rem; }
+.versions-close { display: block; margin: 1.2rem auto 0; opacity: 0.6; }

@@ -50,6 +50,8 @@
             <button onclick="copyText()" class="cli">Copy</button>
             <br />
             <br>
+            <button type="button" onclick="openVersions(document.getElementById('linuxModal').style.display === 'flex' ? 'linux' : 'windows')" class="support-link versions-link">Betas and other versions</button>
+            <br>
             <button onclick="closeLinuxModal()" class="support-link"
                 style="background:none; border:none; cursor:pointer; margin-top:1rem; font-size: 0.8rem; opacity: 0.6;">
                 Close
@@ -79,6 +81,8 @@
             <br />
             <button onclick="copyText('winget install 9P8P90V4FJ12')" class="cli">Copy</button>
             <br />
+            <br>
+            <button type="button" onclick="openVersions(document.getElementById('linuxModal').style.display === 'flex' ? 'linux' : 'windows')" class="support-link versions-link">Betas and other versions</button>
             <br>
             <button onclick="closeWindowsModal()" class="support-link"
                 style="background:none; border:none; cursor:pointer; margin-top:1rem; font-size: 0.8rem; opacity: 0.6;">
@@ -172,7 +176,7 @@
                     </svg>
                     <span data-i18n="download">Download for your OS</span>
                 </a>
-                <a href="https://github.com/TGGamesYT/redstone-launcher/releases" target="_blank"
+                <a id="otherDownloadsBtn" href="https://github.com/TGGamesYT/redstone-launcher/releases" target="_blank"
                     class="btn btn-glass glass ios-spring">
                     <svg class="icon" viewBox="0 0 24 24">
                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />

@@ -260,8 +260,132 @@ document.addEventListener('DOMContentLoaded', () => {
         downloadBtn.href = downloads[os];
         downloadBtn.dataset.downloadOs = os.toLowerCase();
         label(`Download for ${os}`);
+    } else if (os === "Android") {
+        // Stable has no Android build yet: the list of versions, which
+        // offers whichever channel has one. Once a stable release carries an
+        // APK, this button downloads it straight away like the others.
+        label("Download for Android");
+        downloadBtn.addEventListener('click', (e) => {
+            if (downloadBtn.dataset.downloadOs) return;      // stable has one now
+            e.preventDefault();
+            openVersions('android');
+        });
+        loadVersions().then((v) => {
+            const f = v && v.stable && filesFor(v.stable, 'android')[0];
+            if (!f) return;
+            downloadBtn.href = f.url;
+            downloadBtn.dataset.downloadOs = 'android';
+            downloadBtn.dataset.downloadFile = f.name;
+        });
     }
+
+    // "Other Downloads": every version for every platform, betas included.
+    const other = document.getElementById('otherDownloadsBtn');
+    if (other) other.addEventListener('click', (e) => {
+        e.preventDefault();
+        openVersions(({ Windows: 'windows', macOS: 'macos', Linux: 'linux', Android: 'android' })[os] || 'windows');
+    });
 });
+
+// ── Versions: stable and every beta channel ────────────────────────────────
+//
+// The betas are the channels in the launcher's betas.json (name, description,
+// tag prefix), each one's files from its newest release. Stable is the newest
+// release that is not a beta. Nothing here names a beta or a platform's
+// edition, so a beta that is added, renamed or leaves beta shows up as it is.
+const REPO = 'TGGamesYT/redstone-launcher';
+const PLATFORMS = {
+    windows: { label: 'Windows', files: [[/\.exe$/i, 'Installer (.exe)']] },
+    macos: { label: 'macOS', files: [[/\.dmg$/i, 'Disk image (.dmg)']] },
+    linux: { label: 'Linux', files: [[/\.AppImage$/i, '.AppImage'], [/\.deb$/i, '.deb']] },
+    android: { label: 'Android', files: [[/\.apk$/i, 'App (.apk)']] },
+};
+let versionsPromise = null;
+function loadVersions() {
+    if (versionsPromise) return versionsPromise;
+    versionsPromise = Promise.all([
+        fetch(`https://raw.githubusercontent.com/${REPO}/main/betas.json`).then(r => r.json()).catch(() => ({ channels: [] })),
+        fetch(`https://api.github.com/repos/${REPO}/releases?per_page=60`).then(r => r.ok ? r.json() : []),
+    ]).then(([betas, releases]) => {
+        const channels = (betas.channels || []).filter(c => /^[A-Za-z]+$/.test(c.prefix || ''));
+        const isOf = (c, r) => new RegExp('^' + c.prefix + '\\d').test(r.tag_name || '');
+        const live = releases.filter(r => !r.draft);
+        return {
+            stable: live.find(r => !r.prerelease && !channels.some(c => isOf(c, r))) || null,
+            betas: channels.map(c => ({ channel: c, release: live.find(r => isOf(c, r)) || null })).filter(b => b.release),
+        };
+    }).catch(() => null);
+    return versionsPromise;
+}
+function filesFor(release, platform) {
+    const out = [];
+    for (const [re, label] of PLATFORMS[platform].files) {
+        const a = (release.assets || []).find(x => re.test(x.name));
+        if (a) out.push({ url: a.browser_download_url, name: a.name, label });
+    }
+    return out;
+}
+function versionsModal() {
+    let m = document.getElementById('versionsModal');
+    if (m) return m;
+    m = document.createElement('div');
+    m.id = 'versionsModal';
+    m.className = 'modal-overlay';
+    m.style.display = 'none';
+    m.innerHTML = `<div class="modal-content glass glow-box versions-modal" role="dialog" aria-modal="true" aria-labelledby="versionsTitle">
+        <h3 id="versionsTitle">All versions</h3>
+        <div class="versions-platforms" role="tablist" aria-label="Platform"></div>
+        <div class="versions-list"></div>
+        <button type="button" class="support-link versions-close">Close</button>
+    </div>`;
+    m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('.versions-close')) m.style.display = 'none'; });
+    const tabs = m.querySelector('.versions-platforms');
+    for (const [id, p] of Object.entries(PLATFORMS)) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.platform = id; b.textContent = p.label;
+        b.addEventListener('click', () => showVersions(id));
+        tabs.appendChild(b);
+    }
+    document.body.appendChild(m);
+    return m;
+}
+function openVersions(platform) {
+    document.querySelectorAll('.modal-overlay').forEach((x) => { if (x.id !== 'versionsModal') x.style.display = 'none'; });
+    versionsModal().style.display = 'flex';
+    showVersions(platform);
+}
+function showVersions(platform) {
+    const m = versionsModal();
+    m.querySelectorAll('.versions-platforms button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.platform === platform)));
+    const list = m.querySelector('.versions-list');
+    list.textContent = 'Loading…';
+    loadVersions().then((v) => {
+        if (m.querySelector('.versions-platforms [aria-selected=true]')?.dataset.platform !== platform) return;
+        list.textContent = '';
+        if (!v) { list.innerHTML = `<p class="section-desc">Couldn't reach GitHub. <a href="https://github.com/${REPO}/releases" target="_blank" rel="noopener">See every release there.</a></p>`; return; }
+        const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+        const card = (title, badge, desc, release) => {
+            const files = filesFor(release, platform);
+            const c = el('div', 'version-card glass');
+            const h = el('div', 'version-head');
+            h.appendChild(el('h4', '', title));
+            h.appendChild(el('span', 'version-badge' + (badge === 'Stable' ? ' stable' : ''), `${badge} · ${String(release.tag_name).replace(/^v/, '')}`));
+            c.appendChild(h);
+            if (desc) c.appendChild(el('p', 'section-desc', desc));
+            const g = el('div', 'btn-group');
+            if (!files.length) g.appendChild(el('span', 'version-none', `No ${PLATFORMS[platform].label} build in this one yet.`));
+            files.forEach((f, i) => {
+                const a = el('a', 'btn btn-primary ios-spring' + (i ? ' glass' : ''), `Download ${f.label}`);
+                a.href = f.url; a.dataset.downloadOs = platform; a.dataset.downloadFile = f.name;
+                g.appendChild(a);
+            });
+            c.appendChild(g);
+            list.appendChild(c);
+        };
+        if (v.stable) card('Redstone Launcher', 'Stable', 'The regular edition. It updates itself from inside the launcher.', v.stable);
+        for (const b of v.betas) card(b.channel.name || b.channel.id, 'Beta', b.channel.description || '', b.release);
+    });
+}
 
 window.addEventListener('scroll', revealOnScroll);
 window.addEventListener('DOMContentLoaded', revealOnScroll);
